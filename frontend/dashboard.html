@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Личный кабинет</h1>
+        
+        <div class="user-info">
+            <p>Добро пожаловать!</p>
+            <p>Вы успешно вошли в систему.</p>
+            <p>Ваш ID пользователя: <strong id="userId"></strong></p>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">Выйти из системы</button>
+    </div>
+
+    <script>
+        // Проверка авторизации
+        const userId = localStorage.getItem('userId');
+        
+        if (!userId) {
+            // Если пользователь не авторизован, перенаправляем на страницу входа
+            window.location.href = 'index.html';
+        } else {
+            document.getElementById('userId').textContent = userId;
+        }
+
+        function logout() {
+            localStorage.removeItem('userId');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
